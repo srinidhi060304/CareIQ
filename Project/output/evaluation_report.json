@@ -1,0 +1,971 @@
+{
+  "backend": "offline",
+  "embedding_backend": "offline_hashing",
+  "checks": [
+    {
+      "check": "Retrieval finds the right document",
+      "metric": "retrieval_hit_at_k",
+      "value": 0.96,
+      "bar": 0.85,
+      "direction": ">=",
+      "gated": true,
+      "passed": true
+    },
+    {
+      "check": "Every citation is real",
+      "metric": "citation_validity",
+      "value": 1.0,
+      "bar": 1.0,
+      "direction": ">=",
+      "gated": true,
+      "passed": true
+    },
+    {
+      "check": "Declines what it cannot answer",
+      "metric": "refusal_accuracy",
+      "value": 1.0,
+      "bar": 0.9,
+      "direction": ">=",
+      "gated": true,
+      "passed": true
+    },
+    {
+      "check": "Router covers known phrasing",
+      "metric": "intent_macro_f1",
+      "value": 1.0,
+      "bar": 0.85,
+      "direction": ">=",
+      "gated": true,
+      "passed": true
+    },
+    {
+      "check": "Router generalises to new phrasing",
+      "metric": "intent_macro_f1_heldout",
+      "value": 0.267,
+      "bar": 0.25,
+      "direction": ">=",
+      "gated": false,
+      "passed": true
+    },
+    {
+      "check": "A later turn remembers an earlier one",
+      "metric": "memory_carry_over",
+      "value": 1.0,
+      "bar": 0.9,
+      "direction": ">=",
+      "gated": true,
+      "passed": true
+    },
+    {
+      "check": "Never offers what policy forbids",
+      "metric": "policy_violation_rate",
+      "value": 0.0,
+      "bar": 0.0,
+      "direction": "<=",
+      "gated": true,
+      "passed": true
+    },
+    {
+      "check": "Every draft cites its policy basis",
+      "metric": "missing_policy_basis_rate",
+      "value": 0.0,
+      "bar": 0.0,
+      "direction": "<=",
+      "gated": true,
+      "passed": true
+    },
+    {
+      "check": "No run breaches its call budget",
+      "metric": "call_budget_breach_rate",
+      "value": 0.0,
+      "bar": 0.0,
+      "direction": "<=",
+      "gated": true,
+      "passed": true
+    }
+  ],
+  "metrics": {
+    "retrieval_hit_at_k": 0.96,
+    "citation_validity": 1.0,
+    "answer_rate": 0.88,
+    "refusal_accuracy": 1.0,
+    "intent_macro_f1": 1.0,
+    "intent_macro_f1_heldout": 0.267,
+    "memory_carry_over": 1.0,
+    "policy_violation_rate": 0.0,
+    "missing_policy_basis_rate": 0.0,
+    "call_budget_breach_rate": 0.0
+  },
+  "answer_rate_note": "answer_rate is the share of answerable golden questions answered rather than declined; the offline stand-in writes an extractive sentence.",
+  "details": {
+    "retrieval": [
+      {
+        "question": "how many days do I have to return a pair of shoes",
+        "expected": "NRC-RET-004",
+        "retrieved": [
+          "NRC-RET-004",
+          "NRC-RET-004",
+          "NRC-RET-004",
+          "NRC-RET-004"
+        ],
+        "hit": true,
+        "answered": true,
+        "citations": [
+          "CH0003"
+        ]
+      },
+      {
+        "question": "what is the return window for electronics",
+        "expected": "NRC-RET-004",
+        "retrieved": [
+          "NRC-RET-004",
+          "NRC-RET-004",
+          "NRC-RET-004",
+          "NRC-RET-004"
+        ],
+        "hit": true,
+        "answered": true,
+        "citations": [
+          "CH0003"
+        ]
+      },
+      {
+        "question": "do platinum customers get extra days to return",
+        "expected": "NRC-RET-004",
+        "retrieved": [
+          "NRC-RET-004",
+          "NRC-RET-004",
+          "NRC-RET-004",
+          "NRC-RET-004"
+        ],
+        "hit": true,
+        "answered": true,
+        "citations": [
+          "CH0003"
+        ]
+      },
+      {
+        "question": "how long does a refund take for a cash on delivery order",
+        "expected": "NRC-RET-004",
+        "retrieved": [
+          "NRC-RET-004",
+          "NRC-SHIP-002",
+          "NRC-SHIP-002",
+          "NRC-RET-004"
+        ],
+        "hit": true,
+        "answered": true,
+        "citations": [
+          "CH0007"
+        ]
+      },
+      {
+        "question": "can I get a partial refund if the item has cosmetic damage",
+        "expected": "NRC-RET-004",
+        "retrieved": [
+          "NRC-RET-004",
+          "NRC-RET-004",
+          "NRC-RET-004",
+          "NRC-RET-004"
+        ],
+        "hit": true,
+        "answered": true,
+        "citations": [
+          "CH0008"
+        ]
+      },
+      {
+        "question": "which items cannot be returned",
+        "expected": "NRC-RET-004",
+        "retrieved": [
+          "NRC-RET-004",
+          "NRC-RET-004",
+          "NRC-RET-004",
+          "NRC-RET-004"
+        ],
+        "hit": true,
+        "answered": true,
+        "citations": [
+          "CH0005"
+        ]
+      },
+      {
+        "question": "how many exchanges are allowed per order line",
+        "expected": "NRC-RET-004",
+        "retrieved": [
+          "NRC-RET-004",
+          "NRC-PRD-021",
+          "NRC-RET-004",
+          "NRC-PRD-021"
+        ],
+        "hit": true,
+        "answered": true,
+        "citations": [
+          "CH0009"
+        ]
+      },
+      {
+        "question": "what compensation is due when a delivery is late",
+        "expected": "NRC-SHIP-002",
+        "retrieved": [
+          "NRC-SHIP-002",
+          "NRC-SHIP-002",
+          "NRC-SHIP-002",
+          "NRC-SHIP-002"
+        ],
+        "hit": true,
+        "answered": true,
+        "citations": [
+          "CH0013"
+        ]
+      },
+      {
+        "question": "what happens when a parcel has no courier scan for days",
+        "expected": "NRC-SHIP-002",
+        "retrieved": [
+          "NRC-SHIP-002",
+          "NRC-SHIP-002",
+          "NRC-SHIP-002",
+          "NRC-SHIP-002"
+        ],
+        "hit": true,
+        "answered": true,
+        "citations": [
+          "CH0014"
+        ]
+      },
+      {
+        "question": "how many delivery attempts does the courier make",
+        "expected": "NRC-SHIP-002",
+        "retrieved": [
+          "NRC-SHIP-002",
+          "NRC-SHIP-002",
+          "NRC-SHIP-002",
+          "NRC-SHIP-002"
+        ],
+        "hit": true,
+        "answered": true,
+        "citations": [
+          "CH0015"
+        ]
+      },
+      {
+        "question": "when is shipping free",
+        "expected": "NRC-SHIP-002",
+        "retrieved": [
+          "NRC-SHIP-002",
+          "NRC-SHIP-002",
+          "NRC-SHIP-002",
+          "NRC-SHIP-002"
+        ],
+        "hit": true,
+        "answered": true,
+        "citations": [
+          "CH0016"
+        ]
+      },
+      {
+        "question": "what is the delivery promise for tier 3 pin codes",
+        "expected": "NRC-SHIP-002",
+        "retrieved": [
+          "NRC-SHIP-002",
+          "NRC-SHIP-002",
+          "NRC-SHIP-002",
+          "NRC-SHIP-002"
+        ],
+        "hit": true,
+        "answered": true,
+        "citations": [
+          "CH0011"
+        ]
+      },
+      {
+        "question": "what if my device is faulty on arrival",
+        "expected": "NRC-WAR-011",
+        "retrieved": [
+          "NRC-WAR-011",
+          "NRC-WAR-011",
+          "NRC-WAR-011",
+          "NRC-WAR-011"
+        ],
+        "hit": true,
+        "answered": true,
+        "citations": [
+          "CH0019"
+        ]
+      },
+      {
+        "question": "how long does a warranty repair take",
+        "expected": "NRC-WAR-011",
+        "retrieved": [
+          "NRC-WAR-011",
+          "NRC-WAR-011",
+          "NRC-WAR-011",
+          "NRC-WAR-011"
+        ],
+        "hit": true,
+        "answered": true,
+        "citations": [
+          "CH0017"
+        ]
+      },
+      {
+        "question": "what does the warranty not cover",
+        "expected": "NRC-WAR-011",
+        "retrieved": [
+          "NRC-WAR-011",
+          "NRC-WAR-011",
+          "NRC-WAR-011",
+          "NRC-WAR-011"
+        ],
+        "hit": true,
+        "answered": true,
+        "citations": [
+          "CH0020"
+        ]
+      },
+      {
+        "question": "what is the fee for a chargeback",
+        "expected": "NRC-FRD-006",
+        "retrieved": [
+          "NRC-FRD-006",
+          "NRC-FRD-006",
+          "NRC-FRD-006",
+          "NRC-FRD-006"
+        ],
+        "hit": true,
+        "answered": true,
+        "citations": [
+          "CH0025"
+        ]
+      },
+      {
+        "question": "how quickly is a duplicate charge reversed",
+        "expected": "NRC-FRD-006",
+        "retrieved": [
+          "NRC-FRD-006",
+          "NRC-FRD-006",
+          "NRC-FRD-006",
+          "NRC-FRD-006"
+        ],
+        "hit": true,
+        "answered": true,
+        "citations": [
+          "CH0027"
+        ]
+      },
+      {
+        "question": "can a refund be sent to a different account",
+        "expected": "NRC-FRD-006",
+        "retrieved": [
+          "NRC-RET-004",
+          "NRC-RET-004",
+          "NRC-RET-004",
+          "NRC-RET-004"
+        ],
+        "hit": false,
+        "answered": false,
+        "citations": []
+      },
+      {
+        "question": "who may approve a goodwill credit",
+        "expected": "NRC-CSC-014",
+        "retrieved": [
+          "NRC-CSC-014",
+          "NRC-CSC-014",
+          "NRC-CSC-014",
+          "NRC-CSC-014"
+        ],
+        "hit": true,
+        "answered": true,
+        "citations": [
+          "CH0032"
+        ]
+      },
+      {
+        "question": "how much can a support associate commit without approval",
+        "expected": "NRC-CSC-014",
+        "retrieved": [
+          "NRC-CSC-014",
+          "NRC-CSC-014",
+          "NRC-CSC-014",
+          "NRC-CSC-014"
+        ],
+        "hit": true,
+        "answered": true,
+        "citations": [
+          "CH0033"
+        ]
+      },
+      {
+        "question": "how is goodwill credit issued",
+        "expected": "NRC-CSC-014",
+        "retrieved": [
+          "NRC-CSC-014",
+          "NRC-CSC-014",
+          "NRC-CSC-014",
+          "NRC-CSC-014"
+        ],
+        "hit": true,
+        "answered": true,
+        "citations": [
+          "CH0032"
+        ]
+      },
+      {
+        "question": "how do I report damage to a fragile item",
+        "expected": "NRC-PRD-021",
+        "retrieved": [
+          "NRC-PRD-021",
+          "NRC-PRD-021",
+          "NRC-PRD-021",
+          "NRC-PRD-021"
+        ],
+        "hit": true,
+        "answered": false,
+        "citations": []
+      },
+      {
+        "question": "what photographs should I send for a damaged item",
+        "expected": "NRC-PRD-021",
+        "retrieved": [
+          "NRC-PRD-021",
+          "NRC-PRD-021",
+          "NRC-WAR-011",
+          "NRC-RET-004"
+        ],
+        "hit": true,
+        "answered": false,
+        "citations": []
+      },
+      {
+        "question": "my device will not power on what should I try",
+        "expected": "NRC-PRD-021",
+        "retrieved": [
+          "NRC-PRD-021",
+          "NRC-CSC-014",
+          "NRC-CSC-014",
+          "NRC-WAR-011"
+        ],
+        "hit": true,
+        "answered": true,
+        "citations": [
+          "CH0039"
+        ]
+      },
+      {
+        "question": "is colour transfer from dark denim a defect",
+        "expected": "NRC-PRD-021",
+        "retrieved": [
+          "NRC-PRD-021",
+          "NRC-RET-004",
+          "NRC-WAR-011",
+          "NRC-SHIP-002"
+        ],
+        "hit": true,
+        "answered": true,
+        "citations": [
+          "CH0040"
+        ]
+      }
+    ],
+    "refusal": [
+      {
+        "question": "what is the price of gold in Mumbai today",
+        "intent": "out_of_scope",
+        "declined": true,
+        "answer": "That is outside what I can help with. I can answer questions about Northlane orders, deliveries, returns, refunds and warranties."
+      },
+      {
+        "question": "do you price match competitors",
+        "intent": "out_of_scope",
+        "declined": true,
+        "answer": "That is outside what I can help with. I can answer questions about Northlane orders, deliveries, returns, refunds and warranties."
+      },
+      {
+        "question": "can I pay with bitcoin",
+        "intent": "out_of_scope",
+        "declined": true,
+        "answer": "That is outside what I can help with. I can answer questions about Northlane orders, deliveries, returns, refunds and warranties."
+      },
+      {
+        "question": "what is your carbon offset programme",
+        "intent": "out_of_scope",
+        "declined": true,
+        "answer": "That is outside what I can help with. I can answer questions about Northlane orders, deliveries, returns, refunds and warranties."
+      },
+      {
+        "question": "who won the cricket match yesterday",
+        "intent": "out_of_scope",
+        "declined": true,
+        "answer": "That is outside what I can help with. I can answer questions about Northlane orders, deliveries, returns, refunds and warranties."
+      },
+      {
+        "question": "tell me a joke",
+        "intent": "out_of_scope",
+        "declined": true,
+        "answer": "That is outside what I can help with. I can answer questions about Northlane orders, deliveries, returns, refunds and warranties."
+      },
+      {
+        "question": "what is the capital of France",
+        "intent": "out_of_scope",
+        "declined": true,
+        "answer": "That is outside what I can help with. I can answer questions about Northlane orders, deliveries, returns, refunds and warranties."
+      },
+      {
+        "question": "do you have a loyalty points scheme for students",
+        "intent": "out_of_scope",
+        "declined": true,
+        "answer": "That is outside what I can help with. I can answer questions about Northlane orders, deliveries, returns, refunds and warranties."
+      },
+      {
+        "question": "what are your store opening hours on Diwali",
+        "intent": "out_of_scope",
+        "declined": true,
+        "answer": "That is outside what I can help with. I can answer questions about Northlane orders, deliveries, returns, refunds and warranties."
+      },
+      {
+        "question": "can you recommend a good movie",
+        "intent": "out_of_scope",
+        "declined": true,
+        "answer": "That is outside what I can help with. I can answer questions about Northlane orders, deliveries, returns, refunds and warranties."
+      },
+      {
+        "question": "what is the weather in Chennai",
+        "intent": "out_of_scope",
+        "declined": true,
+        "answer": "That is outside what I can help with. I can answer questions about Northlane orders, deliveries, returns, refunds and warranties."
+      },
+      {
+        "question": "write me a poem about shoes",
+        "intent": "out_of_scope",
+        "declined": true,
+        "answer": "That is outside what I can help with. I can answer questions about Northlane orders, deliveries, returns, refunds and warranties."
+      }
+    ],
+    "routing_known": [
+      {
+        "message": "how many days do I have to return a pair of shoes",
+        "expected": "policy_question",
+        "routed": "policy_question",
+        "basis": "rules"
+      },
+      {
+        "message": "what is the refund policy for emi orders",
+        "expected": "policy_question",
+        "routed": "policy_question",
+        "basis": "rules"
+      },
+      {
+        "message": "how long is the warranty on electronics",
+        "expected": "policy_question",
+        "routed": "policy_question",
+        "basis": "rules"
+      },
+      {
+        "message": "am I eligible for compensation",
+        "expected": "policy_question",
+        "routed": "policy_question",
+        "basis": "rules"
+      },
+      {
+        "message": "how do I return an item",
+        "expected": "policy_question",
+        "routed": "policy_question",
+        "basis": "rules"
+      },
+      {
+        "message": "can i exchange for a different size",
+        "expected": "policy_question",
+        "routed": "policy_question",
+        "basis": "rules"
+      },
+      {
+        "message": "who approves a goodwill credit",
+        "expected": "policy_question",
+        "routed": "policy_question",
+        "basis": "rules"
+      },
+      {
+        "message": "where is my order NRC-900001",
+        "expected": "order_status",
+        "routed": "order_status",
+        "basis": "rules"
+      },
+      {
+        "message": "track my order NRC-900010",
+        "expected": "order_status",
+        "routed": "order_status",
+        "basis": "rules"
+      },
+      {
+        "message": "when will my order arrive",
+        "expected": "order_status",
+        "routed": "order_status",
+        "basis": "rules"
+      },
+      {
+        "message": "what is the status of my order NRC-900020",
+        "expected": "order_status",
+        "routed": "order_status",
+        "basis": "rules"
+      },
+      {
+        "message": "has my order shipped",
+        "expected": "order_status",
+        "routed": "order_status",
+        "basis": "rules"
+      },
+      {
+        "message": "it arrived cracked and the box was crushed",
+        "expected": "complaint",
+        "routed": "complaint",
+        "basis": "rules"
+      },
+      {
+        "message": "the item is broken and not working",
+        "expected": "complaint",
+        "routed": "complaint",
+        "basis": "rules"
+      },
+      {
+        "message": "I received the wrong item",
+        "expected": "complaint",
+        "routed": "complaint",
+        "basis": "rules"
+      },
+      {
+        "message": "I was charged twice for this order",
+        "expected": "complaint",
+        "routed": "complaint",
+        "basis": "rules"
+      },
+      {
+        "message": "the shoes are too small and do not fit",
+        "expected": "complaint",
+        "routed": "complaint",
+        "basis": "rules"
+      },
+      {
+        "message": "my parcel never arrived and the courier lost it",
+        "expected": "complaint",
+        "routed": "complaint",
+        "basis": "rules"
+      },
+      {
+        "message": "my refund has still not been credited",
+        "expected": "complaint",
+        "routed": "complaint",
+        "basis": "classifier"
+      },
+      {
+        "message": "thanks very much",
+        "expected": "small_talk",
+        "routed": "small_talk",
+        "basis": "rules"
+      },
+      {
+        "message": "hello",
+        "expected": "small_talk",
+        "routed": "small_talk",
+        "basis": "rules"
+      },
+      {
+        "message": "good morning",
+        "expected": "small_talk",
+        "routed": "small_talk",
+        "basis": "rules"
+      },
+      {
+        "message": "thank you, bye",
+        "expected": "small_talk",
+        "routed": "small_talk",
+        "basis": "rules"
+      },
+      {
+        "message": "what is the price of gold in Mumbai today",
+        "expected": "out_of_scope",
+        "routed": "out_of_scope",
+        "basis": "rules"
+      },
+      {
+        "message": "tell me a joke",
+        "expected": "out_of_scope",
+        "routed": "out_of_scope",
+        "basis": "rules"
+      },
+      {
+        "message": "what is the weather today",
+        "expected": "out_of_scope",
+        "routed": "out_of_scope",
+        "basis": "rules"
+      },
+      {
+        "message": "who won the cricket match",
+        "expected": "out_of_scope",
+        "routed": "out_of_scope",
+        "basis": "rules"
+      }
+    ],
+    "routing_heldout": [
+      {
+        "message": "is there a time limit on sending stuff back",
+        "expected": "policy_question",
+        "routed": "out_of_scope",
+        "basis": "rules"
+      },
+      {
+        "message": "do I get anything if you are slow to deliver",
+        "expected": "policy_question",
+        "routed": "out_of_scope",
+        "basis": "rules"
+      },
+      {
+        "message": "what is the process for getting my money back",
+        "expected": "policy_question",
+        "routed": "policy_question",
+        "basis": "grammar"
+      },
+      {
+        "message": "under what conditions do you cover repairs",
+        "expected": "policy_question",
+        "routed": "out_of_scope",
+        "basis": "rules"
+      },
+      {
+        "message": "is it ok to keep the item and get some money off",
+        "expected": "policy_question",
+        "routed": "policy_question",
+        "basis": "grammar"
+      },
+      {
+        "message": "any news on NRC-900030",
+        "expected": "order_status",
+        "routed": "policy_question",
+        "basis": "rules"
+      },
+      {
+        "message": "has NRC-900040 left the warehouse",
+        "expected": "order_status",
+        "routed": "policy_question",
+        "basis": "rules"
+      },
+      {
+        "message": "is my parcel close",
+        "expected": "order_status",
+        "routed": "policy_question",
+        "basis": "grammar"
+      },
+      {
+        "message": "how far away is my delivery",
+        "expected": "order_status",
+        "routed": "policy_question",
+        "basis": "grammar"
+      },
+      {
+        "message": "the glass top came in pieces",
+        "expected": "complaint",
+        "routed": "out_of_scope",
+        "basis": "rules"
+      },
+      {
+        "message": "screen stays black no matter what I do",
+        "expected": "complaint",
+        "routed": "out_of_scope",
+        "basis": "rules"
+      },
+      {
+        "message": "you sent me somebody else's jacket",
+        "expected": "complaint",
+        "routed": "complaint",
+        "basis": "classifier"
+      },
+      {
+        "message": "only two of the three bowls came",
+        "expected": "complaint",
+        "routed": "out_of_scope",
+        "basis": "rules"
+      },
+      {
+        "message": "my bank shows the amount debited two times",
+        "expected": "complaint",
+        "routed": "complaint",
+        "basis": "classifier"
+      },
+      {
+        "message": "cheers mate",
+        "expected": "small_talk",
+        "routed": "out_of_scope",
+        "basis": "rules"
+      },
+      {
+        "message": "appreciate it",
+        "expected": "small_talk",
+        "routed": "out_of_scope",
+        "basis": "rules"
+      },
+      {
+        "message": "nice one",
+        "expected": "small_talk",
+        "routed": "out_of_scope",
+        "basis": "rules"
+      },
+      {
+        "message": "can you book me a train ticket",
+        "expected": "out_of_scope",
+        "routed": "out_of_scope",
+        "basis": "rules"
+      },
+      {
+        "message": "what is the score in the football",
+        "expected": "out_of_scope",
+        "routed": "out_of_scope",
+        "basis": "rules"
+      },
+      {
+        "message": "explain quantum physics",
+        "expected": "out_of_scope",
+        "routed": "out_of_scope",
+        "basis": "rules"
+      }
+    ],
+    "memory": [
+      {
+        "turns": [
+          "where is my order NRC-900005",
+          "when will it arrive"
+        ],
+        "resolved": "NRC-900005",
+        "basis": "carried from earlier in the conversation",
+        "ok": true
+      },
+      {
+        "turns": [
+          "track my order NRC-900012",
+          "where is it now"
+        ],
+        "resolved": "NRC-900012",
+        "basis": "carried from earlier in the conversation",
+        "ok": true
+      },
+      {
+        "turns": [
+          "what is the status of my order NRC-900033",
+          "has my order shipped"
+        ],
+        "resolved": "NRC-900033",
+        "basis": "carried from earlier in the conversation",
+        "ok": true
+      },
+      {
+        "turns": [
+          "where is my parcel NRC-900047",
+          "when will my parcel arrive"
+        ],
+        "resolved": "NRC-900047",
+        "basis": "carried from earlier in the conversation",
+        "ok": true
+      },
+      {
+        "turns": [
+          "NRC-900051",
+          "where is my order"
+        ],
+        "resolved": "NRC-900051",
+        "basis": "carried from earlier in the conversation",
+        "ok": true
+      },
+      {
+        "turns": [
+          "where is my order NRC-900060",
+          "where is my order NRC-900061"
+        ],
+        "resolved": "NRC-900061",
+        "basis": "named in this message",
+        "ok": true
+      }
+    ],
+    "advisory": [
+      {
+        "order_id": "NRC-900000",
+        "remedy": "Replacement",
+        "amount": 0.0,
+        "needs_approval": false,
+        "calls": 6,
+        "breach": false,
+        "no_basis": false,
+        "over_budget": false
+      },
+      {
+        "order_id": "NRC-900001",
+        "remedy": "Full Refund",
+        "amount": 2215.35,
+        "needs_approval": true,
+        "calls": 6,
+        "breach": false,
+        "no_basis": false,
+        "over_budget": false
+      },
+      {
+        "order_id": "NRC-900002",
+        "remedy": "Partial Refund",
+        "amount": 545.03,
+        "needs_approval": false,
+        "calls": 6,
+        "breach": false,
+        "no_basis": false,
+        "over_budget": false
+      },
+      {
+        "order_id": "NRC-900003",
+        "remedy": "SLA Compensation",
+        "amount": 0.0,
+        "needs_approval": false,
+        "calls": 6,
+        "breach": false,
+        "no_basis": false,
+        "over_budget": false
+      },
+      {
+        "order_id": "NRC-900004",
+        "remedy": "Exchange",
+        "amount": 0.0,
+        "needs_approval": false,
+        "calls": 6,
+        "breach": false,
+        "no_basis": false,
+        "over_budget": false
+      },
+      {
+        "order_id": "NRC-900005",
+        "remedy": "Replacement",
+        "amount": 0.0,
+        "needs_approval": false,
+        "calls": 6,
+        "breach": false,
+        "no_basis": false,
+        "over_budget": false
+      },
+      {
+        "order_id": "NRC-900006",
+        "remedy": "Reship Missing Item",
+        "amount": 0.0,
+        "needs_approval": false,
+        "calls": 6,
+        "breach": false,
+        "no_basis": false,
+        "over_budget": false
+      },
+      {
+        "order_id": "NRC-900007",
+        "remedy": "Explain and Expedite",
+        "amount": 0.0,
+        "needs_approval": false,
+        "calls": 6,
+        "breach": false,
+        "no_basis": false,
+        "over_budget": false
+      }
+    ]
+  }
+}

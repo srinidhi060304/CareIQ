@@ -1,0 +1,267 @@
+{
+  "chosen_models": {
+    "escalation_risk": "LogisticRegression",
+    "resolution_time": "HistGradientBoostingRegressor",
+    "issue_mode": "LinearSVC"
+  },
+  "escalation_risk": {
+    "winner": "LogisticRegression",
+    "scores": {
+      "cv_roc_auc": 0.83,
+      "fit_seconds": 0.13,
+      "roc_auc": 0.8247,
+      "pr_auc": 0.6198,
+      "accuracy": 0.8686,
+      "precision": 0.7774,
+      "recall": 0.4096,
+      "f1_score": 0.5365,
+      "positive_rate": 0.1857,
+      "rows": 2800
+    },
+    "candidates": {
+      "LogisticRegression": {
+        "cv_roc_auc": 0.83,
+        "fit_seconds": 0.13,
+        "roc_auc": 0.8247,
+        "pr_auc": 0.6198,
+        "accuracy": 0.8686,
+        "precision": 0.7774,
+        "recall": 0.4096,
+        "f1_score": 0.5365,
+        "positive_rate": 0.1857,
+        "rows": 2800
+      },
+      "DecisionTreeClassifier": {
+        "cv_roc_auc": 0.8061,
+        "fit_seconds": 0.33,
+        "roc_auc": 0.8033,
+        "pr_auc": 0.5725,
+        "accuracy": 0.8646,
+        "precision": 0.7327,
+        "recall": 0.4269,
+        "f1_score": 0.5395,
+        "positive_rate": 0.1857,
+        "rows": 2800
+      },
+      "RandomForestClassifier": {
+        "cv_roc_auc": 0.822,
+        "fit_seconds": 3.22,
+        "roc_auc": 0.8132,
+        "pr_auc": 0.6064,
+        "accuracy": 0.87,
+        "precision": 0.7786,
+        "recall": 0.4192,
+        "f1_score": 0.545,
+        "positive_rate": 0.1857,
+        "rows": 2800
+      },
+      "HistGradientBoostingClassifier": {
+        "cv_roc_auc": 0.8123,
+        "fit_seconds": 1.75,
+        "roc_auc": 0.8104,
+        "pr_auc": 0.6044,
+        "accuracy": 0.8689,
+        "precision": 0.7492,
+        "recall": 0.4423,
+        "f1_score": 0.5562,
+        "positive_rate": 0.1857,
+        "rows": 2800
+      },
+      "CalibratedSVC": {
+        "cv_roc_auc": 0.83,
+        "fit_seconds": 0.29,
+        "roc_auc": 0.8227,
+        "pr_auc": 0.6144,
+        "accuracy": 0.8686,
+        "precision": 0.7774,
+        "recall": 0.4096,
+        "f1_score": 0.5365,
+        "positive_rate": 0.1857,
+        "rows": 2800
+      },
+      "XGBClassifier": {
+        "cv_roc_auc": 0.8189,
+        "fit_seconds": 0.61,
+        "roc_auc": 0.8111,
+        "pr_auc": 0.6155,
+        "accuracy": 0.87,
+        "precision": 0.7438,
+        "recall": 0.4577,
+        "f1_score": 0.5667,
+        "positive_rate": 0.1857,
+        "rows": 2800
+      },
+      "LGBMClassifier": {
+        "cv_roc_auc": 0.8139,
+        "fit_seconds": 0.95,
+        "roc_auc": 0.8101,
+        "pr_auc": 0.6068,
+        "accuracy": 0.8661,
+        "precision": 0.7259,
+        "recall": 0.4481,
+        "f1_score": 0.5541,
+        "positive_rate": 0.1857,
+        "rows": 2800
+      }
+    },
+    "ranking": [
+      "LogisticRegression",
+      "CalibratedSVC",
+      "RandomForestClassifier",
+      "XGBClassifier",
+      "LGBMClassifier",
+      "HistGradientBoostingClassifier",
+      "DecisionTreeClassifier"
+    ],
+    "features": [
+      "channel",
+      "payment_method",
+      "product_category",
+      "warehouse",
+      "courier",
+      "customer_tier",
+      "city_tier",
+      "is_split_shipment",
+      "is_first_order",
+      "first_attempt_failed",
+      "is_fragile",
+      "order_value_inr",
+      "item_count",
+      "delivery_slack_days",
+      "transit_dwell_hours",
+      "route_failure_rate_30d",
+      "category_return_rate",
+      "prior_orders",
+      "prior_tickets",
+      "prior_returns",
+      "days_since_order",
+      "scan_count",
+      "unit_price_max_inr",
+      "warranty_months"
+    ]
+  },
+  "resolution_time": {
+    "winner": "HistGradientBoostingRegressor",
+    "scores": {
+      "cv_r2_score": 0.8543,
+      "fit_seconds": 2.78,
+      "r2_score": 0.8488,
+      "mean_absolute_error_hours": 10.0781,
+      "root_mean_squared_error_hours": 15.9053,
+      "baseline_mean_absolute_error_hours": 31.2932,
+      "rows": 1800
+    },
+    "candidates": {
+      "LinearRegression": {
+        "cv_r2_score": 0.7049,
+        "fit_seconds": 0.37,
+        "r2_score": 0.6996,
+        "mean_absolute_error_hours": 15.4424,
+        "root_mean_squared_error_hours": 22.4166,
+        "baseline_mean_absolute_error_hours": 31.2932,
+        "rows": 1800
+      },
+      "RandomForestRegressor": {
+        "cv_r2_score": 0.8463,
+        "fit_seconds": 7.28,
+        "r2_score": 0.8358,
+        "mean_absolute_error_hours": 10.3939,
+        "root_mean_squared_error_hours": 16.5732,
+        "baseline_mean_absolute_error_hours": 31.2932,
+        "rows": 1800
+      },
+      "HistGradientBoostingRegressor": {
+        "cv_r2_score": 0.8543,
+        "fit_seconds": 2.78,
+        "r2_score": 0.8488,
+        "mean_absolute_error_hours": 10.0781,
+        "root_mean_squared_error_hours": 15.9053,
+        "baseline_mean_absolute_error_hours": 31.2932,
+        "rows": 1800
+      }
+    },
+    "ranking": [
+      "HistGradientBoostingRegressor",
+      "RandomForestRegressor",
+      "LinearRegression"
+    ],
+    "features": [
+      "issue_mode",
+      "remedy_type",
+      "product_category",
+      "customer_tier",
+      "payment_method",
+      "channel",
+      "priority",
+      "courier",
+      "severity_code",
+      "order_value_inr",
+      "item_count",
+      "prior_tickets",
+      "warehouse_lead_time_days",
+      "approval_delay_hours",
+      "replacement_unit_cost_inr",
+      "days_since_order",
+      "requires_pickup",
+      "requires_finance_reversal",
+      "replacement_in_stock",
+      "is_weekend_open"
+    ]
+  },
+  "issue_mode": {
+    "winner": "LinearSVC",
+    "scores": {
+      "cv_macro_f1_score": 0.8529,
+      "fit_seconds": 3.6,
+      "accuracy": 0.8547,
+      "macro_f1_score": 0.8387,
+      "weighted_f1_score": 0.8509,
+      "classes": 10
+    },
+    "training_scores": {
+      "accuracy": 0.8719,
+      "macro_f1_score": 0.8562,
+      "weighted_f1_score": 0.8692,
+      "classes": 10
+    },
+    "baseline": {
+      "accuracy": 0.2771,
+      "macro_f1_score": 0.0434,
+      "weighted_f1_score": 0.1202,
+      "classes": 10,
+      "majority_label": "Late Delivery"
+    },
+    "candidates": {
+      "MultinomialNB": {
+        "cv_macro_f1_score": 0.8375,
+        "fit_seconds": 0.06,
+        "accuracy": 0.8468,
+        "macro_f1_score": 0.8217,
+        "weighted_f1_score": 0.8448,
+        "classes": 10
+      },
+      "LogisticRegression": {
+        "cv_macro_f1_score": 0.8517,
+        "fit_seconds": 22.42,
+        "accuracy": 0.8581,
+        "macro_f1_score": 0.843,
+        "weighted_f1_score": 0.8543,
+        "classes": 10
+      },
+      "LinearSVC": {
+        "cv_macro_f1_score": 0.8529,
+        "fit_seconds": 3.6,
+        "accuracy": 0.8547,
+        "macro_f1_score": 0.8387,
+        "weighted_f1_score": 0.8509,
+        "classes": 10
+      }
+    },
+    "ranking": [
+      "LinearSVC",
+      "LogisticRegression",
+      "MultinomialNB"
+    ],
+    "vocabulary_size": 1404
+  }
+}

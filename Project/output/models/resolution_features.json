@@ -1,0 +1,24 @@
+{
+  "features": [
+    "issue_mode",
+    "remedy_type",
+    "product_category",
+    "customer_tier",
+    "payment_method",
+    "channel",
+    "priority",
+    "courier",
+    "severity_code",
+    "order_value_inr",
+    "item_count",
+    "prior_tickets",
+    "warehouse_lead_time_days",
+    "approval_delay_hours",
+    "replacement_unit_cost_inr",
+    "days_since_order",
+    "requires_pickup",
+    "requires_finance_reversal",
+    "replacement_in_stock",
+    "is_weekend_open"
+  ]
+}

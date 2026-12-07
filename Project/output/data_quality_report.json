@@ -1,0 +1,187 @@
+{
+  "datasets": [
+    {
+      "dataset": "orders_train",
+      "rows": 14210,
+      "columns": 35,
+      "total_cells": 497350,
+      "duplicate_rows": 210,
+      "missing_cells": 2115,
+      "missing_share": 0.0043,
+      "values_needing_repair": {
+        "order_value_inr": 3036,
+        "transit_dwell_hours": 3109,
+        "route_failure_rate_30d": 3160
+      },
+      "values_beyond_repair": {},
+      "values_out_of_range": {
+        "prior_orders": 181,
+        "days_since_order": 182
+      },
+      "unmapped_category_values": {},
+      "total_needing_repair": 9305,
+      "total_out_of_range": 363
+    },
+    {
+      "dataset": "orders_eval",
+      "rows": 3552,
+      "columns": 35,
+      "total_cells": 124320,
+      "duplicate_rows": 52,
+      "missing_cells": 521,
+      "missing_share": 0.0042,
+      "values_needing_repair": {
+        "order_value_inr": 801,
+        "transit_dwell_hours": 790,
+        "route_failure_rate_30d": 794
+      },
+      "values_beyond_repair": {},
+      "values_out_of_range": {
+        "order_value_inr": 2,
+        "prior_orders": 38,
+        "days_since_order": 45
+      },
+      "unmapped_category_values": {},
+      "total_needing_repair": 2385,
+      "total_out_of_range": 85
+    },
+    {
+      "dataset": "tickets_train",
+      "rows": 9135,
+      "columns": 27,
+      "total_cells": 246645,
+      "duplicate_rows": 135,
+      "missing_cells": 861,
+      "missing_share": 0.0035,
+      "values_needing_repair": {
+        "order_value_inr": 1988,
+        "approval_delay_hours": 2007
+      },
+      "values_beyond_repair": {},
+      "values_out_of_range": {
+        "warehouse_lead_time_days": 103
+      },
+      "unmapped_category_values": {},
+      "total_needing_repair": 3995,
+      "total_out_of_range": 103
+    },
+    {
+      "dataset": "tickets_eval",
+      "rows": 2200,
+      "columns": 27,
+      "total_cells": 59400,
+      "duplicate_rows": 0,
+      "missing_cells": 196,
+      "missing_share": 0.0033,
+      "values_needing_repair": {
+        "order_value_inr": 461,
+        "approval_delay_hours": 471
+      },
+      "values_beyond_repair": {},
+      "values_out_of_range": {
+        "order_value_inr": 5,
+        "warehouse_lead_time_days": 20
+      },
+      "unmapped_category_values": {},
+      "total_needing_repair": 932,
+      "total_out_of_range": 25
+    },
+    {
+      "dataset": "messages",
+      "rows": 9093,
+      "columns": 9,
+      "total_cells": 81837,
+      "duplicate_rows": 90,
+      "missing_cells": 583,
+      "missing_share": 0.0071,
+      "values_needing_repair": {},
+      "values_beyond_repair": {},
+      "values_out_of_range": {},
+      "unmapped_category_values": {},
+      "total_needing_repair": 0,
+      "total_out_of_range": 0
+    },
+    {
+      "dataset": "order_events",
+      "rows": 29091,
+      "columns": 7,
+      "total_cells": 203637,
+      "duplicate_rows": 0,
+      "missing_cells": 0,
+      "missing_share": 0.0,
+      "values_needing_repair": {},
+      "values_beyond_repair": {},
+      "values_out_of_range": {},
+      "unmapped_category_values": {},
+      "total_needing_repair": 0,
+      "total_out_of_range": 0
+    },
+    {
+      "dataset": "shipments",
+      "rows": 4900,
+      "columns": 8,
+      "total_cells": 39200,
+      "duplicate_rows": 0,
+      "missing_cells": 4214,
+      "missing_share": 0.1075,
+      "values_needing_repair": {},
+      "values_beyond_repair": {},
+      "values_out_of_range": {},
+      "unmapped_category_values": {},
+      "total_needing_repair": 0,
+      "total_out_of_range": 0
+    },
+    {
+      "dataset": "customers",
+      "rows": 4000,
+      "columns": 9,
+      "total_cells": 36000,
+      "duplicate_rows": 0,
+      "missing_cells": 0,
+      "missing_share": 0.0,
+      "values_needing_repair": {},
+      "values_beyond_repair": {},
+      "values_out_of_range": {},
+      "unmapped_category_values": {},
+      "total_needing_repair": 0,
+      "total_out_of_range": 0
+    },
+    {
+      "dataset": "products",
+      "rows": 400,
+      "columns": 7,
+      "total_cells": 2800,
+      "duplicate_rows": 0,
+      "missing_cells": 0,
+      "missing_share": 0.0,
+      "values_needing_repair": {},
+      "values_beyond_repair": {},
+      "values_out_of_range": {},
+      "unmapped_category_values": {},
+      "total_needing_repair": 0,
+      "total_out_of_range": 0
+    },
+    {
+      "dataset": "live_orders_feed",
+      "rows": 900,
+      "columns": 34,
+      "total_cells": 30600,
+      "duplicate_rows": 0,
+      "missing_cells": 146,
+      "missing_share": 0.0048,
+      "values_needing_repair": {
+        "order_value_inr": 210,
+        "transit_dwell_hours": 195,
+        "route_failure_rate_30d": 190
+      },
+      "values_beyond_repair": {},
+      "values_out_of_range": {
+        "prior_orders": 9,
+        "days_since_order": 16
+      },
+      "unmapped_category_values": {},
+      "total_needing_repair": 595,
+      "total_out_of_range": 25
+    }
+  ]
+}

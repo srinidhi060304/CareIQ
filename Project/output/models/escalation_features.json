@@ -1,0 +1,28 @@
+{
+  "features": [
+    "channel",
+    "payment_method",
+    "product_category",
+    "warehouse",
+    "courier",
+    "customer_tier",
+    "city_tier",
+    "is_split_shipment",
+    "is_first_order",
+    "first_attempt_failed",
+    "is_fragile",
+    "order_value_inr",
+    "item_count",
+    "delivery_slack_days",
+    "transit_dwell_hours",
+    "route_failure_rate_30d",
+    "category_return_rate",
+    "prior_orders",
+    "prior_tickets",
+    "prior_returns",
+    "days_since_order",
+    "scan_count",
+    "unit_price_max_inr",
+    "warranty_months"
+  ]
+}

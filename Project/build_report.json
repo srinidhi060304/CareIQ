@@ -1,0 +1,83 @@
+{
+  "source": "https://opulent-acorn-9v559r76w6q29v6g-5000.app.github.dev",
+  "target": "/home/coder/project/workspace/Project",
+  "installed": {
+    "written": 88,
+    "overwritten": 88,
+    "skipped": 0
+  },
+  "finished_at": "2026-11-12 11:06:39",
+  "succeeded": true,
+  "steps": [
+    {
+      "step": "install requirements",
+      "command": "-m pip install -q -r requirements.txt",
+      "ok": true,
+      "exit_code": 0,
+      "seconds": 0.7
+    },
+    {
+      "step": "check datasets",
+      "command": "run_data_generation.py",
+      "ok": true,
+      "exit_code": 0,
+      "seconds": 0.7
+    },
+    {
+      "step": "database setup",
+      "command": "run_database_setup.py",
+      "ok": true,
+      "exit_code": 0,
+      "seconds": 0.5
+    },
+    {
+      "step": "data preparation",
+      "command": "run_data_preparation.py",
+      "ok": true,
+      "exit_code": 0,
+      "seconds": 4.8
+    },
+    {
+      "step": "model training",
+      "command": "run_model_training.py",
+      "ok": true,
+      "exit_code": 0,
+      "seconds": 48.2
+    },
+    {
+      "step": "knowledge indexing",
+      "command": "run_knowledge_indexing.py --backend offline",
+      "ok": true,
+      "exit_code": 0,
+      "seconds": 0.9
+    },
+    {
+      "step": "evaluation",
+      "command": "run_evaluation.py",
+      "ok": true,
+      "exit_code": 0,
+      "seconds": 3.7
+    },
+    {
+      "step": "specification tests",
+      "command": "-m pytest tests.py -q -p no:cacheprovider",
+      "ok": true,
+      "exit_code": 0,
+      "seconds": 4.9
+    },
+    {
+      "step": "regression tests",
+      "command": "-m pytest tests_regression.py -q -p no:cacheprovider",
+      "ok": true,
+      "exit_code": 0,
+      "seconds": 5.2
+    },
+    {
+      "step": "python 3.9 check",
+      "command": "scripts/check_python39_syntax.py",
+      "ok": true,
+      "exit_code": 0,
+      "seconds": 0.2
+    }
+  ]
+}
